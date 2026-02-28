@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOY × Midoru</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<style>
+body{
+  margin:0;
+  background: linear-gradient(180deg,#0f1115,#1a1d23);
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+  overflow-x:hidden;
+}
+
+/* 上品ガラス */
+.glass{
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow:
+    0 8px 40px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+/* やわらかい光反射 */
+.glass::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0.25),
+    rgba(255,255,255,0.05) 40%,
+    transparent 70%
+  );
+  opacity:.25;
+  pointer-events:none;
+}
+
+/* Intro */
+#intro{
+  position:fixed;
+  inset:0;
+  background:#0f1115;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:9999;
+}
+
+.logo-intro{
+  width:240px;
+  opacity:0;
+  transform:scale(0.95);
+}
+</style>
+</head>
+<body>
+
+<!-- Intro -->
+<div id="intro">
+  <img src="logo.png" class="logo-intro">
+</div>
+
+<!-- Header -->
+<header class="w-full flex justify-center py-8">
+  <img src="logo.png" class="w-52 opacity-90">
+</header>
+
+<!-- Main -->
+<section class="flex justify-center px-6 pb-20">
+  <div class="glass relative p-12 rounded-3xl max-w-5xl w-full text-white">
+
+    <h1 class="text-4xl font-semibold mb-6 tracking-wide">
+      DOY Server
+    </h1>
+
+    <p class="text-lg opacity-70 leading-relaxed max-w-2xl">
+      exeコミュニティ空間。  
+      開発、交流、共有。
+    </p>
+
+    <div class="mt-16">
+      <h2 class="text-2xl mb-6 font-medium tracking-wide">
+        Connected
+      </h2>
+
+      <div class="glass relative p-8 rounded-2xl">
+        <h3 class="text-xl font-semibold mb-3">
+          Midoru
+        </h3>
+        <p class="opacity-70 leading-relaxed">
+          連携コミュニティ。  
+          クリエイターと技術者のための空間。
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+/* 上品なフェードイントロ */
+const tl = gsap.timeline();
+
+tl.to(".logo-intro", {
+  opacity:1,
+  scale:1,
+  duration:1.2,
+  ease:"power2.out"
+})
+.to("#intro", {
+  opacity:0,
+  duration:1,
+  delay:0.8
+})
+.to("#intro", {
+  display:"none"
+});
+
+/* 控えめ3D */
+document.querySelectorAll(".glass").forEach(card=>{
+  card.addEventListener("mousemove", e=>{
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    card.style.transform = `
+      perspective(900px)
+      rotateY(${(x-rect.width/2)/35}deg)
+      rotateX(${-(y-rect.height/2)/35}deg)
+    `;
+  });
+
+  card.addEventListener("mouseleave", ()=>{
+    card.style.transform = `perspective(900px) rotateY(0deg) rotateX(0deg)`;
+  });
+});
+</script>
+
+</body>
+</html>
